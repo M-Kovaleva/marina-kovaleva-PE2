@@ -1,0 +1,40 @@
+/* The list with an icon on each side, like the other fields (forms.inputWrap) */
+.control {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* forms.input already has room for the icon on the left. Here: natural width,
+   the browser arrow hidden, and the same room for our arrow on the right */
+/* forms.input is full width (phone) and has room for the icon on the left.
+   Here: the browser arrow hidden, and the same room for our arrow on the right */
+.select {
+  padding-right: 2.75rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* The same size, place and colour as forms.inputWrap > svg */
+.icon,
+.arrow {
+  position: absolute;
+  top: 50%;
+  color: var(--color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.icon {
+  left: var(--space-3);
+}
+
+.arrow {
+  right: var(--space-3);
+}
+
+/* Next to the venue types: only as wide as the longest option */
+@media (min-width: 48rem) {
+  .select {
+    width: auto;
+  }
+}

@@ -6,6 +6,7 @@ import styles from './HomePage.module.css'
 import CategoryChips from '../components/CategoryChips'
 import { hasFilter } from '../utils/availability'
 import { getSortOption } from '../constants'
+import SortSelect from '../components/SortSelect'
 
 function HomePage() {
   const [searchParams] = useSearchParams()
@@ -23,7 +24,10 @@ function HomePage() {
         <SearchForm key={`search-${searchParams}`} />
       </Hero>
       <div className={styles.page}>
-        <CategoryChips />
+        <div className={styles.toolbar}>
+          <CategoryChips />
+          <SortSelect />
+        </div>
         <VenueResults
           key={`results-${query}-${hasFilter(filter)}-${order.value}`}
           query={query}

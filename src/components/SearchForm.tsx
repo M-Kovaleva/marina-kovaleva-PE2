@@ -75,6 +75,9 @@ function SearchForm() {
     if (from) params.set('from', from)
     if (to) params.set('to', to)
     if (Number(guests) > 1) params.set('guests', guests)
+    // A new search keeps the chosen sort
+    const sort = searchParams.get('sort')
+    if (sort) params.set('sort', sort)
     setSearchParams(params)
   }
 

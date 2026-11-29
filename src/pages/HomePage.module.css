@@ -3,3 +3,20 @@
   margin: 0 auto;
   padding: 0 var(--page-padding) var(--space-16);
 }
+
+/* Phone: venue types, then Sort by under them at full width, like the search fields.
+   From a tablet: venue types on the left, Sort by on the right */
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
