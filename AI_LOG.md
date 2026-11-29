@@ -151,3 +151,14 @@ Explaned
 - Explained that the browser Back button, the swipe back on phones and the mouse back button work the same way, because they are all `'POP'`.
 - Named the limits: after a page reload (F5) the memory is empty and the list starts from the top; after editing a venue the list shows the old data until a new search. Advised against `sessionStorage` (extra code and a new storage key).
   **What I did myself:**Noticed that "Back to venues" returns to the top of the search and asked how hard it is to return to the same card. Change code to the 3 files and tested it with "Show more", "Back to venues", the browser Back button, search, chips and dates.
+
+## 2026-11-29
+
+**Tool:** ChatGPT
+**Task:** Lighthouse gave SEO 92 on the home page with "robots.txt is not valid, 37 errors". Find out why and fix it.
+**What AI did:**
+
+- Explained the cause: the project had no `robots.txt`. The rewrite in `vercel.json` ("all paths → `index.html`", needed for React Router) answered `/robots.txt` with the app's HTML page, so Lighthouse read `index.html` line by line as a robots file. That is why the 37 "errors" are the lines of `index.html`.
+- Suggested `public/robots.txt` with two lines: `User-agent: *` (the rule is for all crawlers) and `Allow: /` (the whole site may be crawled).
+- Explained why the rewrite will not catch it: Vercel serves a real file first and uses `rewrites` only when no file matches, and Vite copies everything in `public`
+  **What I did myself:** Ran Lighthouse on the live site and sent the SEO results. Added `robots.txt`, checked it at `/robots.txt` locally and on Vercel, and ran Lighthouse again.

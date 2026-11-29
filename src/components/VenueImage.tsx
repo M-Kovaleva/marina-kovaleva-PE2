@@ -7,7 +7,7 @@ interface VenueImageProps {
   media?: Media
   fallbackAlt: string
   className?: string
-  /** "eager" for the first photo on the screen, so it is not delayed */
+  /** "eager" for the first photo on the screen: loaded at once and first (high priority) */
   loading?: 'lazy' | 'eager'
 }
 
@@ -38,6 +38,7 @@ function VenueImage({ media, fallbackAlt, className = '', loading = 'lazy' }: Ve
       src={url}
       alt={media.alt || fallbackAlt}
       loading={loading}
+      fetchPriority={loading === 'eager' ? 'high' : undefined}
       onError={() => setFailedUrl(url)}
     />
   )

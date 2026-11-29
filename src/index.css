@@ -61,6 +61,11 @@
   box-sizing: border-box;
 }
 
+/* Keep room for the scrollbar, so the page does not jump sideways when it gets long */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   font-family: var(--font-family);
