@@ -16,7 +16,6 @@
   box-shadow: var(--shadow);
 }
 
-/* The focus ring goes around the whole card, not only the title link */
 .card:focus-within {
   outline: 2px solid var(--color-text);
   outline-offset: 2px;
@@ -67,7 +66,6 @@
   text-decoration: none;
 }
 
-/* Makes the whole card clickable */
 .link::after {
   content: '';
   position: absolute;

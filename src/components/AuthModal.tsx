@@ -5,7 +5,7 @@ import { useAuth } from '../hooks/useAuth'
 import styles from './AuthModal.module.css'
 
 /**
- * The one login / register modal of the app. Opened with openAuth(...) from anywhere,
+ * The one login / register modal of the app. Opened with openAuth from anywhere,
  * on top of the current page, so search dates and guests are not lost
  */
 function AuthModal() {

@@ -4,8 +4,6 @@
   padding: 0 var(--page-padding) var(--space-16);
 }
 
-/* Phone: venue types, then Sort by under them at full width, like the search fields.
-   From a tablet: venue types on the left, Sort by on the right */
 .toolbar {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

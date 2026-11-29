@@ -55,7 +55,6 @@
   cursor: pointer;
 }
 
-/* Guests: label left, − 2 guests + right */
 .guests {
   display: flex;
   align-items: center;
@@ -91,7 +90,6 @@
   cursor: not-allowed;
 }
 
-/* 3 nights × $120 ... $360 */
 .total {
   margin: 0;
 }
@@ -141,7 +139,6 @@
   font-weight: 700;
 }
 
-/* Venue manager: why there is no booking form */
 .info {
   display: flex;
   align-items: flex-start;
@@ -157,7 +154,6 @@
   flex-shrink: 0;
 }
 
-/* Edit venue, Delete under "This is your venue." */
 .ownerActions {
   display: flex;
   flex-wrap: wrap;

@@ -1,4 +1,3 @@
-/* Two cards side by side: Book stays / List venues */
 .types {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -25,7 +24,6 @@
   cursor: pointer;
 }
 
-/* The selected card gets a dark, thicker border */
 .type:has(input:checked) {
   border-color: var(--color-text);
   box-shadow: inset 0 0 0 1px var(--color-text);

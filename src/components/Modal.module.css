@@ -1,4 +1,3 @@
-/* Mobile: full screen */
 .dialog {
   width: 100%;
   max-width: 100%;
@@ -15,7 +14,6 @@
   max-width: 40rem;
 }
 
-/* Desktop: card in the middle of the screen */
 @media (min-width: 48rem) {
   .dialog {
     width: calc(100% - 2 * var(--page-padding));
@@ -32,7 +30,6 @@
   }
 }
 
-/* A short question stays a small card in the middle, also on phones */
 .small {
   width: calc(100% - 2 * var(--page-padding));
   max-width: 26rem;
@@ -46,13 +43,10 @@
   background-color: rgb(31 42 46 / 60%);
 }
 
-/* The page behind does not scroll while a modal is open */
 :global(body:has(dialog[open])) {
   overflow: hidden;
 }
 
-/* Padding is here, not on <dialog>, so a click on the padding is not "outside"
-   min-height fills the full-screen dialog on phones, so empty space is not "outside" either */
 .content {
   min-height: 100%;
   padding: var(--space-6);

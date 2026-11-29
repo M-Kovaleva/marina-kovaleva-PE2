@@ -13,7 +13,6 @@
   font-weight: 600;
 }
 
-/* Mobile: info, then the booking panel. Desktop: info left, panel right */
 .layout {
   display: grid;
   gap: var(--space-8);
@@ -65,7 +64,6 @@
   font-weight: 800;
 }
 
-/* Keeps the line breaks the owner typed */
 .description {
   white-space: pre-line;
   overflow-wrap: anywhere;

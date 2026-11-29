@@ -1,4 +1,3 @@
-/* Shared button styles from the style guide. Use: className={buttons.primary} */
 .button {
   display: inline-flex;
   align-items: center;
@@ -24,7 +23,6 @@
   cursor: not-allowed;
 }
 
-/* Icons keep their size when a button is narrow (only the text may run tight) */
 .button svg {
   flex-shrink: 0;
 }
@@ -39,8 +37,6 @@
   background-color: var(--color-primary-hover);
 }
 
-/* Spruce outline: every second action (Edit, Cancel, Create venue in the header…).
-   Calmer than the red main action; on hover a light tint of the same colour */
 .secondary {
   composes: button;
   border-color: var(--color-secondary);
@@ -52,7 +48,6 @@
   background-color: var(--color-secondary-light);
 }
 
-/* Delete: red button for the final "yes, delete" */
 .danger {
   composes: button;
   background-color: var(--color-error);
@@ -63,7 +58,6 @@
   background-color: var(--color-error-hover);
 }
 
-/* Delete: red outline button that opens the "Delete venue?" question */
 .dangerOutline {
   composes: button;
   border-color: var(--color-error);

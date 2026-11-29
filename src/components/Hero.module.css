@@ -1,4 +1,3 @@
-/* Mobile: thin frame, low window */
 .hero {
   --frame-width: var(--space-4);
   --window-height: clamp(14rem, 50vw, 24rem);
@@ -8,7 +7,6 @@
   padding: var(--space-4) var(--page-padding);
 }
 
-/* Desktop: 960px frame, thicker border, taller window */
 @media (min-width: 64rem) {
   .hero {
     --frame-width: 2.25rem;
@@ -18,8 +16,6 @@
   }
 }
 
-/* Mobile: the photo covers only the top of the hero, so the red cabin
-   lands inside the window. The white strip hangs below the photo */
 .photo {
   position: absolute;
   inset: 0 0 auto;
@@ -29,7 +25,6 @@
   object-position: right bottom;
 }
 
-/* Desktop: the photo fills the whole hero, behind the frame */
 @media (min-width: 64rem) {
   .photo {
     inset: auto 0 0;
@@ -44,7 +39,6 @@
   margin: 0 auto;
 }
 
-/* Open window: only a white border, the photo shows through the middle */
 .window {
   height: var(--window-height);
   border: var(--frame-width) solid var(--color-white);

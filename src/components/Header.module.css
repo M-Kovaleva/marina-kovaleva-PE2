@@ -26,7 +26,6 @@
   gap: var(--space-4);
 }
 
-/* Text button: Log in, Register */
 .link {
   min-height: 44px;
   padding: 0 var(--space-1);
@@ -42,8 +41,6 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-
-/* ---------- Visitor: burger menu on phones ---------- */
 
 .burger {
   display: grid;
@@ -78,9 +75,6 @@
   box-shadow: var(--shadow);
 }
 
-/* ---------- Logged in: avatar + account menu ---------- */
-
-/* Phone: a pill with ☰ + avatar, so it is clear that it opens a menu */
 .account {
   display: flex;
   align-items: center;
@@ -107,7 +101,6 @@
   white-space: nowrap;
 }
 
-/* Popover: the browser shows it on top of everything; we only place it under the avatar */
 .menu {
   position: fixed;
   inset: auto;
@@ -170,7 +163,6 @@
   background-color: var(--color-surface-muted);
 }
 
-/* "List your venue" at the bottom of the phone menu: the same outlined button as everywhere else */
 .menuAction {
   margin-top: var(--space-2);
   padding: var(--space-3) var(--space-2) var(--space-1);
@@ -185,7 +177,6 @@
   display: none;
 }
 
-/* ---------- Desktop ---------- */
 @media (min-width: 64rem) {
   .burger,
   .phoneOnly {
@@ -200,7 +191,6 @@
     gap: var(--space-6);
   }
 
-  /* Desktop: avatar + name + ▾ without the pill */
   .account {
     padding: 0;
     border: 0;

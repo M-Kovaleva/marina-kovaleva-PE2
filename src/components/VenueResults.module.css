@@ -2,7 +2,6 @@
   margin-top: var(--space-12);
 }
 
-/* Heading on the left, "Clear search" on the right. On a narrow phone the link goes under */
 .top {
   display: flex;
   flex-wrap: wrap;
@@ -38,7 +37,6 @@
   font-weight: 700;
 }
 
-/* 1 column on phones, 2 on tablets, 3–4 on desktop */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -70,7 +68,6 @@
   font-weight: 600;
 }
 
-/* Looks like "Clear search": a quiet text button under the main one */
 .back {
   composes: clear;
   padding: 0 var(--space-2);

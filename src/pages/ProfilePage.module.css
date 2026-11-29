@@ -1,4 +1,3 @@
-/* Mobile: profile card, then the lists. Desktop: card left, lists right */
 .page {
   display: grid;
   gap: var(--space-8);

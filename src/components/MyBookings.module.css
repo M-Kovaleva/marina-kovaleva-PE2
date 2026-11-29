@@ -2,7 +2,6 @@
   margin-top: var(--space-8);
 }
 
-/* A full-width row you can click. The browser triangle is hidden, we use our own arrow */
 .summary {
   display: flex;
   align-items: center;
@@ -29,7 +28,6 @@
   transition: transform 0.2s;
 }
 
-/* Open: space under the row, the arrow points up */
 .past[open] .summary {
   margin-bottom: var(--space-4);
 }
