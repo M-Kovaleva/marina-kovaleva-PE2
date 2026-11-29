@@ -5,6 +5,7 @@ import VenueResults from '../components/VenueResults'
 import styles from './HomePage.module.css'
 import CategoryChips from '../components/CategoryChips'
 import { hasFilter } from '../utils/availability'
+import { getSortOption } from '../constants'
 
 function HomePage() {
   const [searchParams] = useSearchParams()
@@ -14,6 +15,7 @@ function HomePage() {
     to: searchParams.get('to') ?? '',
     guests: Number(searchParams.get('guests')) || 1,
   }
+  const order = getSortOption(searchParams.get('sort'))
 
   return (
     <div>
@@ -22,7 +24,12 @@ function HomePage() {
       </Hero>
       <div className={styles.page}>
         <CategoryChips />
-        <VenueResults key={`results-${query}-${hasFilter(filter)}`} query={query} filter={filter} />
+        <VenueResults
+          key={`results-${query}-${hasFilter(filter)}-${order.value}`}
+          query={query}
+          filter={filter}
+          order={order}
+        />
       </div>
     </div>
   )

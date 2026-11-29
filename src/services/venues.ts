@@ -1,6 +1,7 @@
 import { apiFetch } from './apiFetch'
 import type { ApiListResponse, ApiResponse } from '../types/api'
 import type { Location, Media, Venue, VenueMeta } from '../types/venue'
+import { SORT_OPTIONS, type SortOption } from '../constants'
 
 /** Fields a venue manager fills in the Create / Edit venue form */
 export interface VenueData {
@@ -14,28 +15,41 @@ export interface VenueData {
 }
 
 /**
- * Gets one page of venues, newest first, with their bookings
+ * Gets one page of venues in the chosen order (newest first by default), with their bookings
  * (bookings are needed to hide venues that are taken on the chosen dates)
  */
-export function getVenues(page = 1, limit = 24, signal?: AbortSignal) {
+export function getVenues(
+  page = 1,
+  limit = 24,
+  order: SortOption = SORT_OPTIONS[0],
+  signal?: AbortSignal
+) {
   const params = new URLSearchParams({
     page: String(page),
     limit: String(limit),
-    sort: 'created',
-    sortOrder: 'desc',
+    sort: order.sort,
+    sortOrder: order.sortOrder,
     _bookings: 'true',
   })
   return apiFetch<ApiListResponse<Venue>>(`/holidaze/venues?${params}`, { signal })
 }
 
 /**
- * Searches venues by name and description
+ * Searches venues by name and description, in the chosen order
  */
-export function searchVenues(query: string, page = 1, limit = 24, signal?: AbortSignal) {
+export function searchVenues(
+  query: string,
+  page = 1,
+  limit = 24,
+  order: SortOption = SORT_OPTIONS[0],
+  signal?: AbortSignal
+) {
   const params = new URLSearchParams({
     q: query,
     page: String(page),
     limit: String(limit),
+    sort: order.sort,
+    sortOrder: order.sortOrder,
     _bookings: 'true',
   })
   return apiFetch<ApiListResponse<Venue>>(`/holidaze/venues/search?${params}`, { signal })

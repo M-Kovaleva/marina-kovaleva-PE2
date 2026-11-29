@@ -7,6 +7,7 @@ import NoResults from './NoResults'
 import VenueCard from './VenueCard'
 import { useVenues } from '../hooks/useVenues'
 import { hasFilter, isAvailable, type StayFilter } from '../utils/availability'
+import type { SortOption } from '../constants'
 import buttons from '../styles/buttons.module.css'
 import styles from './VenueResults.module.css'
 
@@ -17,6 +18,7 @@ const MIN_AVAILABLE = 12
 interface VenueResultsProps {
   query: string
   filter: StayFilter
+  order: SortOption
 }
 
 /**
@@ -24,11 +26,12 @@ interface VenueResultsProps {
  * When dates or guests are chosen, only the venues that are free for them are shown,
  * and more pages are loaded by themselves until enough free venues are found
  */
-function VenueResults({ query, filter }: VenueResultsProps) {
+function VenueResults({ query, filter, order }: VenueResultsProps) {
   const isFiltered = hasFilter(filter)
   const { venues, total, isLastPage, isLoading, error, loadMore, retry, returnTo } = useVenues(
     query,
-    isFiltered ? FILTER_PAGE_SIZE : undefined
+    isFiltered ? FILTER_PAGE_SIZE : undefined,
+    order
   )
   const shown = isFiltered ? venues.filter((venue) => isAvailable(venue, filter)) : venues
 

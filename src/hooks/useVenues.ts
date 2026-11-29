@@ -3,6 +3,7 @@ import { useNavigationType } from 'react-router-dom'
 import { getVenues, searchVenues } from '../services/venues'
 import type { Venue } from '../types/venue'
 import { getErrorMessage } from '../utils/errors'
+import { SORT_OPTIONS, type SortOption } from '../constants'
 
 const PAGE_SIZE = 24
 
@@ -36,12 +37,12 @@ export function rememberOpenedVenue(id: string) {
 }
 
 /**
- * `pageSize` is how many venues one page has (the API allows up to 100)
- * Give the component that uses it a `key` with the query and page size,
+ * `pageSize` is how many venues one page has (the API allows up to 100), `order` is the sort
+ * Give the component that uses it a `key` with the query, page size and sort,
  * so a new search starts from page 1
  */
-export function useVenues(query = '', pageSize = PAGE_SIZE) {
-  const key = `${query}|${pageSize}`
+export function useVenues(query = '', pageSize = PAGE_SIZE, order: SortOption = SORT_OPTIONS[0]) {
+  const key = `${query}|${pageSize}|${order.value}`
   // "POP" = a step back or forward in the history, not a new search
   const isBack = useNavigationType() === 'POP'
   // Only on the first render: coming back to the same search, start from the saved list
@@ -64,8 +65,8 @@ export function useVenues(query = '', pageSize = PAGE_SIZE) {
     const controller = new AbortController()
 
     const request = query
-      ? searchVenues(query, page, pageSize, controller.signal)
-      : getVenues(page, pageSize, controller.signal)
+      ? searchVenues(query, page, pageSize, order, controller.signal)
+      : getVenues(page, pageSize, order, controller.signal)
     request
       .then((res) => {
         setState((prev) => {
@@ -87,7 +88,7 @@ export function useVenues(query = '', pageSize = PAGE_SIZE) {
       })
 
     return () => controller.abort()
-  }, [query, pageSize, page, attempt, loadedPage])
+  }, [query, pageSize, order, page, attempt, loadedPage])
 
   const isLoading = state.loadedPage < page && state.error === null
 
