@@ -16,7 +16,7 @@
   --color-white: #ffffff; /* White */
 
   /* Typography */
-  --font-family: 'Manrope', system-ui, sans-serif;
+  --font-family: 'Manrope Variable', system-ui, sans-serif;
   --font-size-h1: 1.875rem; /* 30px mobile, 52px desktop */
   --font-size-h2: 1.375rem; /* 22px mobile, 28px desktop */
   --font-size-h3: 1.125rem; /* 18px */
