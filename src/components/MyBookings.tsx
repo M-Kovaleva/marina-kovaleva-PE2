@@ -48,9 +48,9 @@ function MyBookings({ name, token }: MyBookingsProps) {
 
       {!isLoading && upcoming.length > 0 && (
         <ul className={lists.list}>
-          {upcoming.map((booking) => (
+          {upcoming.map((booking, index) => (
             <li key={booking.id}>
-              <BookingCard booking={booking} />
+              <BookingCard booking={booking} isFirst={index === 0} />
             </li>
           ))}
         </ul>

@@ -90,10 +90,11 @@ function MyVenues({ name, token }: MyVenuesProps) {
 
       {!isLoading && venues.length > 0 && (
         <ul className={lists.list}>
-          {venues.map((venue) => (
+          {venues.map((venue, index) => (
             <li key={venue.id}>
               <MyVenueCard
                 venue={venue}
+                isFirst={index === 0}
                 onEdit={() => setEditing(venue)}
                 onDelete={() => setDeleting(venue)}
               />

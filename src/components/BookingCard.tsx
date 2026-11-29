@@ -11,10 +11,12 @@ interface BookingCardProps {
   booking: Booking
   /** The stay has ended: "Completed" badge and a faded photo */
   isPast?: boolean
+  /** True for the first card: its photo is on the screen at once, so it loads first */
+  isFirst?: boolean
 }
 
 /** One stay of the customer. The whole card links to the venue page */
-function BookingCard({ booking, isPast = false }: BookingCardProps) {
+function BookingCard({ booking, isPast = false, isFirst = false }: BookingCardProps) {
   const { venue, guests } = booking
   const from = new Date(booking.dateFrom)
   const to = new Date(booking.dateTo)
@@ -26,6 +28,7 @@ function BookingCard({ booking, isPast = false }: BookingCardProps) {
         media={venue?.media[0]}
         fallbackAlt={venue?.name ?? ''}
         className={styles.image}
+        loading={isFirst ? 'eager' : 'lazy'}
       />
 
       <div className={styles.body}>

@@ -13,17 +13,24 @@ interface MyVenueCardProps {
   venue: Venue
   onEdit: () => void
   onDelete: () => void
+  /** True for the first card: its photo is on the screen at once, so it loads first */
+  isFirst?: boolean
 }
 
 /** One venue of the manager with its upcoming bookings: dates, guests and who booked */
-function MyVenueCard({ venue, onEdit, onDelete }: MyVenueCardProps) {
+function MyVenueCard({ venue, onEdit, onDelete, isFirst = false }: MyVenueCardProps) {
   const upcoming = getUpcoming(venue.bookings ?? [])
   const place = formatPlace(venue.location)
 
   return (
     <article className={styles.card}>
       <div className={styles.venue}>
-        <VenueImage media={venue.media[0]} fallbackAlt={venue.name} className={styles.image} />
+        <VenueImage
+          media={venue.media[0]}
+          fallbackAlt={venue.name}
+          className={styles.image}
+          loading={isFirst ? 'eager' : 'lazy'}
+        />
         <div className={styles.info}>
           <h3 className={styles.title}>
             <Link to={`/venues/${venue.id}`} className={styles.link}>
