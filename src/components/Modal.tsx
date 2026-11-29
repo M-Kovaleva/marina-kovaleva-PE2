@@ -36,11 +36,12 @@ function Modal({ isOpen, onClose, title, description, size = 'normal', children 
   }
 
   return (
+    // The title and description exist only while the modal is open, so they are linked only then
     <dialog
       ref={dialogRef}
       className={size === 'normal' ? styles.dialog : `${styles.dialog} ${styles[size]}`}
-      aria-labelledby={titleId}
-      aria-describedby={description ? descriptionId : undefined}
+      aria-labelledby={isOpen ? titleId : undefined}
+      aria-describedby={isOpen && description ? descriptionId : undefined}
       onClose={onClose}
       onClick={handleClick}
     >
