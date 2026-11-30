@@ -68,7 +68,7 @@
 
 .thumb {
   grid-area: thumb;
-  margin-top: 1.5rem;
+  margin-top: var(--space-6);
 }
 
 .thumbImage {
