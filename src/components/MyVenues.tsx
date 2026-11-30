@@ -12,7 +12,6 @@ import { useToast } from '../hooks/useToast'
 import type { Venue } from '../types/venue'
 import buttons from '../styles/buttons.module.css'
 import lists from '../styles/profileList.module.css'
-import styles from './MyVenues.module.css'
 
 interface MyVenuesProps {
   name: string
@@ -57,7 +56,7 @@ function MyVenues({ name, token }: MyVenuesProps) {
 
   return (
     <section aria-labelledby="venues-heading">
-      <div className={styles.top}>
+      <div className={lists.top}>
         <div>
           <h2 id="venues-heading" className={lists.heading}>
             My venues

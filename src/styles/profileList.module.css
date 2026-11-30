@@ -50,3 +50,21 @@
 .empty button {
   margin-top: var(--space-2);
 }
+
+/* Heading + subtitle on the left, the main action on the right (desktop) */
+.top {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.top p {
+  margin-bottom: 0;
+}
+
+@media (min-width: 48rem) {
+  .top {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+}

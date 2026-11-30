@@ -25,11 +25,21 @@ function MyBookings({ name, token }: MyBookingsProps) {
 
   return (
     <section aria-labelledby="bookings-heading">
-      <h2 id="bookings-heading" className={lists.heading}>
-        My bookings
-        {upcoming.length > 0 && <span className={lists.count}>{upcoming.length}</span>}
-      </h2>
-      <p className={lists.subtitle}>Upcoming stays, nearest first.</p>
+      <div className={lists.top}>
+        <div>
+          <h2 id="bookings-heading" className={lists.heading}>
+            My bookings
+            {upcoming.length > 0 && <span className={lists.count}>{upcoming.length}</span>}
+          </h2>
+          <p className={lists.subtitle}>Upcoming stays, nearest first.</p>
+        </div>
+        {upcoming.length > 0 && (
+          <Link to="/" className={buttons.primary}>
+            <Search size={18} aria-hidden="true" />
+            Find a stay
+          </Link>
+        )}
+      </div>
 
       {isLoading && <Loader label="Loading your bookings…" />}
       {!isLoading && error && <ErrorMessage message={error} onRetry={retry} />}
