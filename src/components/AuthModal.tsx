@@ -21,7 +21,7 @@ function AuthModal() {
         isLogin
           ? 'Log in to book stays or manage your venues.'
           : user
-            ? 'Venue managers have a separate account. After you register, you’ll be logged in to it.'
+            ? 'To list venues create a manager account. You’ll be switched to it after signing up.'
             : 'Book stays as a customer or list your venues as a manager.'
       }
     >
