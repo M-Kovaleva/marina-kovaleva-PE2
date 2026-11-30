@@ -162,3 +162,12 @@ Explaned
 - Suggested `public/robots.txt` with two lines: `User-agent: *` (the rule is for all crawlers) and `Allow: /` (the whole site may be crawled).
 - Explained why the rewrite will not catch it: Vercel serves a real file first and uses `rewrites` only when no file matches, and Vite copies everything in `public`
   **What I did myself:** Ran Lighthouse on the live site and sent the SEO results. Added `robots.txt`, checked it at `/robots.txt` locally and on Vercel, and ran Lighthouse again.
+
+## 2026-11-29
+
+**Tool:** ChatGPT
+**Task:** Make a checklist for the manual test of all user stories.
+**What AI did:**Turned the user stories from the Project Exam 2 brief and the "Done when" of #53 into a GitHub task list grouped by role: visitor, customer and venue manager, with a desktop and a mobile box for each item.
+
+- Suggested how to test: live site in an incognito window, new `@stud.noroff.no` addresses for the register checks, and deleting the test venue
+  **What I did myself:** Manual testing
