@@ -29,7 +29,8 @@
 .role {
   padding: 2px var(--space-3);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-highlight-light);
+  color: var(--color-highlight);
   font-size: var(--font-size-caption);
   font-weight: 700;
 }

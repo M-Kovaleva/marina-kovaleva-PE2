@@ -4,7 +4,8 @@
   place-items: center;
   border: 1px solid var(--color-border);
   border-radius: 50%;
-  background-color: var(--color-surface-muted);
+  background-color: var(--color-highlight-light);
+  color: var(--color-highlight);
   font-weight: 700;
   object-fit: cover;
 }
