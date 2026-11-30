@@ -29,6 +29,11 @@ export function getPast(bookings: Booking[]): Booking[] {
     .sort((a, b) => b.dateFrom.localeCompare(a.dateFrom))
 }
 
+/** True from the check-in day on: the stay is today or has started */
+export function hasStayStarted(from: Date): boolean {
+  return toDateInputValue(from) <= toDateInputValue(startOfToday())
+}
+
 /** "In 10 days", "Today" (check-in today) or "Now" (the stay has started) */
 export function getStayBadge(from: Date): string {
   const today = toDateInputValue(startOfToday())

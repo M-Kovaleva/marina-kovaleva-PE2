@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import { CalendarDays, ChevronRight, CircleCheck, MapPin, Users } from 'lucide-react'
 import VenueImage from './VenueImage'
-import { getStayBadge } from '../utils/bookings'
 import { countNights } from '../utils/dates'
 import { formatDateRange, formatPlace, formatPrice, plural } from '../utils/format'
 import type { Booking } from '../types/booking'
 import styles from './BookingCard.module.css'
+import { getStayBadge, hasStayStarted } from '../utils/bookings'
 
 interface BookingCardProps {
   booking: Booking
@@ -38,7 +38,7 @@ function BookingCard({ booking, isPast = false, isFirst = false }: BookingCardPr
             Completed
           </p>
         ) : (
-          <p className={styles.badge}>
+          <p className={hasStayStarted(from) ? `${styles.badge} ${styles.now}` : styles.badge}>
             <CalendarDays size={14} aria-hidden="true" />
             {getStayBadge(from)}
           </p>

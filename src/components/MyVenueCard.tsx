@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { CalendarDays, MapPin, Moon, Pencil, Trash2, Users } from 'lucide-react'
 import Avatar from './Avatar'
 import VenueImage from './VenueImage'
-import { getStayBadge, getUpcoming } from '../utils/bookings'
+import { getStayBadge, getUpcoming, hasStayStarted } from '../utils/bookings'
 import { countNights } from '../utils/dates'
 import { formatDateRange, formatPlace, formatPrice, plural } from '../utils/format'
 import type { Venue } from '../types/venue'
@@ -94,7 +94,9 @@ function MyVenueCard({ venue, onEdit, onDelete, isFirst = false }: MyVenueCardPr
                     {booking.customer.name}
                   </p>
                 )}
-                <p className={styles.badge}>
+                <p
+                  className={hasStayStarted(from) ? `${styles.badge} ${styles.now}` : styles.badge}
+                >
                   <CalendarDays size={14} aria-hidden="true" />
                   {getStayBadge(from)}
                 </p>

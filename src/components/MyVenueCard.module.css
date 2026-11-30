@@ -145,6 +145,12 @@
   white-space: nowrap;
 }
 
+/* The stay is today or going on now: filled, the strongest badge */
+.now {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+}
+
 @container (min-width: 40rem) {
   .booking {
     grid-template-columns: 15rem 6.5rem minmax(0, 1fr) auto;

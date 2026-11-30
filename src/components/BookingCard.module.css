@@ -44,6 +44,12 @@
   font-weight: 700;
 }
 
+/* The stay is today or going on now: filled, the strongest badge */
+.now {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+}
+
 .completed {
   background-color: var(--color-surface-muted);
   color: var(--color-text-muted);
