@@ -4,6 +4,8 @@
   --color-primary-hover: #6f231b; /* Primary_hover */
   --color-secondary: #1f4e6b; /* Secondary: Fjord blue: outline buttons, chips, selected dates */
   --color-secondary-light: #e4edf3; /* Light fjord blue: badges, date range, booking success */
+  --color-highlight: #7a4a0c; /* Amber text: New badge */
+  --color-highlight-light: #fbecd2; /* Light amber: New badge */
   --color-text: #1f2a2e; /* Text_primary: Ink */
   --color-text-muted: #465254; /* Text_secondary */
   --color-placeholder: #5a6668; /* Placeholder */

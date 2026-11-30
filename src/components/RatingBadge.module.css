@@ -23,8 +23,8 @@
   flex-shrink: 0;
   padding: 2px var(--space-2);
   border-radius: var(--radius-sm);
-  background-color: var(--color-secondary-light);
-  color: var(--color-secondary);
+  background-color: var(--color-highlight-light);
+  color: var(--color-highlight);
   font-size: var(--font-size-caption);
   font-weight: 600;
 }
