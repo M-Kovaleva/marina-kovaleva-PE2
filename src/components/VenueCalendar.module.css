@@ -1,11 +1,11 @@
 .calendar :global(.rdp-root) {
-  --rdp-accent-color: var(--color-text);
-  --rdp-accent-background-color: var(--color-surface-muted);
+  --rdp-accent-color: var(--color-secondary);
+  --rdp-accent-background-color: var(--color-secondary-light);
   --rdp-day-height: 40px;
   --rdp-day-width: auto;
   --rdp-day_button-height: 38px;
   --rdp-day_button-width: 38px;
-  --rdp-disabled-opacity: 0.35;
+  --rdp-disabled-opacity: 1;
   --rdp-today-color: var(--color-primary);
 
   font-size: var(--font-size-small);
@@ -34,7 +34,12 @@
   background-color: var(--color-surface-muted);
 }
 
-.booked {
+.calendar :global(.rdp-disabled) {
+  color: var(--color-text-disabled);
+}
+
+.calendar .booked {
+  color: var(--color-text-muted);
   text-decoration: line-through;
 }
 
@@ -79,6 +84,6 @@
 }
 
 .chosen {
-  border-color: var(--color-text);
-  background-color: var(--color-text);
+  border-color: var(--color-secondary);
+  background-color: var(--color-secondary);
 }
