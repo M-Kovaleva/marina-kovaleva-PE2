@@ -1,6 +1,6 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ChevronDown, LogOut, Menu, Plus, User, X } from 'lucide-react'
+import { ChevronDown, LogIn, LogOut, Menu, Plus, User, UserPlus } from 'lucide-react'
 import Logo from './Logo'
 import type { AuthView } from '../context/AuthContext'
 import { useAuth } from '../hooks/useAuth'
@@ -10,7 +10,7 @@ import Avatar from './Avatar'
 
 /**
  * Sticky header.
- * Visitor: Log in, Register, Create venue (phone: Log in + burger menu).
+ * Visitor: Log in, Register, Create venue (phone: the same pill menu as logged-in users).
  * Logged in: + Create venue (managers: the create form, not on the profile page;
  * customers: register a separate venue manager account), avatar that opens the account menu
  */
@@ -20,10 +20,7 @@ function Header() {
   // The manager's profile page has its own Create venue button, so the header does not repeat it
   const showCreate = !isManager || pathname !== '/profile'
   const navigate = useNavigate()
-  const [menuOpen, setMenuOpen] = useState(false)
   const accountMenu = useRef<HTMLDivElement>(null)
-
-  const closeMenu = () => setMenuOpen(false)
 
   // The account menu is a native popover: it closes itself on Esc and on a click outside,
   // but a click on a link inside does not close it, so we do it here
@@ -37,27 +34,16 @@ function Header() {
     navigate('/')
   }
 
+  // Menu items close the popover before they open the Log in / Register modal
   function openModal(view: AuthView) {
-    closeMenu()
+    closeAccountMenu()
     openAuth(view)
   }
 
-  // Esc closes the phone menu
-  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.key === 'Escape') closeMenu()
-  }
-
   return (
-    <header className={styles.header} onKeyDown={handleKeyDown}>
+    <header className={styles.header}>
       <div className={styles.bar}>
-        <Link
-          to="/"
-          className={styles.home}
-          onClick={() => {
-            closeMenu()
-            window.scrollTo(0, 0)
-          }}
-        >
+        <Link to="/" className={styles.home} onClick={() => window.scrollTo(0, 0)}>
           <Logo />
         </Link>
 
@@ -144,42 +130,68 @@ function Header() {
           </div>
         ) : (
           <div className={styles.actions}>
-            <button type="button" className={styles.link} onClick={() => openModal('login')}>
-              Log in
-            </button>
-
-            <button
-              type="button"
-              className={styles.burger}
-              aria-expanded={menuOpen}
-              aria-controls="visitor-menu"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              onClick={() => setMenuOpen(!menuOpen)}
-            >
-              {menuOpen ? (
-                <X size={24} aria-hidden="true" />
-              ) : (
-                <Menu size={24} aria-hidden="true" />
-              )}
-            </button>
-
-            <nav
-              id="visitor-menu"
-              aria-label="Main"
-              className={menuOpen ? `${styles.nav} ${styles.open}` : styles.nav}
-            >
-              <button type="button" className={styles.link} onClick={() => openModal('register')}>
+            {/* Desktop: the links stay in the bar */}
+            <nav aria-label="Main" className={styles.nav}>
+              <button type="button" className={styles.link} onClick={() => openAuth('login')}>
+                Log in
+              </button>
+              <button type="button" className={styles.link} onClick={() => openAuth('register')}>
                 Register
               </button>
               <button
                 type="button"
                 className={buttons.secondary}
-                onClick={() => openModal('register-manager')}
+                onClick={() => openAuth('register-manager')}
               >
                 <Plus size={18} aria-hidden="true" />
                 Create venue
               </button>
             </nav>
+
+            {/* Phone: the same pill and popover menu as for logged-in users, without the avatar */}
+            <button
+              type="button"
+              className={`${styles.account} ${styles.accountVisitor} ${styles.phoneOnly}`}
+              popoverTarget="account-menu"
+              aria-label="Open menu"
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+
+            <div id="account-menu" ref={accountMenu} popover="auto" className={styles.menu}>
+              <ul className={styles.menuListPlain}>
+                <li>
+                  <button
+                    type="button"
+                    className={styles.menuItem}
+                    onClick={() => openModal('login')}
+                  >
+                    <LogIn size={18} aria-hidden="true" />
+                    Log in
+                  </button>
+                </li>
+                <li className={styles.menuSeparated}>
+                  <button
+                    type="button"
+                    className={styles.menuItem}
+                    onClick={() => openModal('register')}
+                  >
+                    <UserPlus size={18} aria-hidden="true" />
+                    Register
+                  </button>
+                </li>
+                <li className={styles.menuAction}>
+                  <button
+                    type="button"
+                    className={`${buttons.secondary} ${styles.menuButton}`}
+                    onClick={() => openModal('register-manager')}
+                  >
+                    <Plus size={18} aria-hidden="true" />
+                    Create venue
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
         )}
       </div>
