@@ -157,6 +157,8 @@ function VenuePage() {
         <VenueForm
           venue={venue}
           onSaved={() => {
+            // The same message as after Edit on the profile page
+            showToast('Changes saved')
             setIsEditing(false)
             retry()
           }}
