@@ -23,6 +23,11 @@ There are three kinds of users:
 - **Customer** — registered and logged in as a customer
 - **Venue manager** — registered and logged in as a venue manager
 
+## Test accounts:
+
+- Customer: mar_kov@stud.noroff.no; password: 12345678
+- Venue manager: owlet33@stud.noroff.no; password: 12345678
+
 ## Features
 
 ### All users
