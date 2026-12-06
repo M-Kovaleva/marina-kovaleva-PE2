@@ -171,3 +171,10 @@ Explaned
 
 - Suggested how to test: live site in an incognito window, new `@stud.noroff.no` addresses for the register checks, and deleting the test venue
   **What I did myself:** Manual testing
+
+## 2026-12-06
+
+**Tool:** Chat GPT
+**Task:** Create an app screenshot for the README in the same style as my previous project (desktop page with a phone mockup on the right).
+**What AI did:** Built the picture 
+**What I did myself:** Chose the style from my earlier README, added the image to `public/App_screenshot.png`.
