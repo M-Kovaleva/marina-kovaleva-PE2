@@ -2,15 +2,16 @@
 
 Holidaze, an accommodation booking site. Guests browse venues. Customers book stays. venue managers list their venues and see who is coming.
 
+![Holidaze on desktop and mobile](public/App_screenshot.png)
 
 ## Links
 
 - **Live site:** [marina-kovaleva-pe-2.vercel.app](https://marina-kovaleva-pe-2.vercel.app/)
 - **Repository:** [github.com/M-Kovaleva/marina-kovaleva-PE2](https://github.com/M-Kovaleva/marina-kovaleva-PE2)
-- **Figma Style Guide:** []
-- **Figma Prototype (desktop and mobile):** []
-- **Kanban board:** []
-- **Roadmap (Gantt chart):** []
+- **Figma Style Guide:** [figma.com/design/marina-kovaleva-PE2-style-guide](https://www.figma.com/design/YBOnk6HvQ8llQrXYZokQRV/marina-kovaleva-PE2?node-id=0-1&t=3b6X7YnnymEd4KbB-1)
+- **Figma Prototype (desktop and mobile):** [figma.com/design/marina-kovaleva-PE2-prototype](https://www.figma.com/design/YBOnk6HvQ8llQrXYZokQRV/marina-kovaleva-PE2?node-id=63-5344&t=3b6X7YnnymEd4KbB-1)
+- **Kanban board:** [github.com/users/M-Kovaleva/projects/marina-kovaleva-PE2-kanban](https://github.com/users/M-Kovaleva/projects/21/views/1)
+- **Roadmap (Gantt chart):** [github.com/users/M-Kovaleva/projects/marina-kovaleva-PE2-roadmap](https://github.com/users/M-Kovaleva/projects/21/views/4)
 
 ## About the project
 
@@ -177,13 +178,45 @@ The site uses the [Noroff Holidaze API v2](https://v2.api.noroff.dev/docs/static
 - **Code quality:** TypeScript, ESLint and Prettier pass with no errors.
 
 ## Known issues
-- **Third-party cookies:** some venue photos in the API are hosted on images.unsplash.com, which sets cookies. In a normal browser profile Lighthouse lowers the Best Practices score because of this; in an Incognito window it does not.
-- 
-- 
+
+- Third-party cookies - some venue photos in the API are hosted on images.unsplash.com, which sets cookies. In a normal browser profile Lighthouse lowers the Best Practices score because of this; in an Incognito window it does not.
+- Hero image markup — the mobile <source> in the hero <picture> has no width descriptor; the HTML validator reports it on the rendered page. The image loads correctly.
+- Two <title> elements — on the venue, profile and 404 pages React 19 adds the page title next to the one in index.html. The tab shows the correct title.
+- Calendar markup — react-day-picker adds role="gridcell" to table cells; the validator reports it on the rendered page. This comes from the library.
+- Venue photos from other users — photos are added by other students. Some links are broken or point to pages, not images. The site shows a placeholder.
+- Avatar must be a public image URL — the API rejects images that are not publicly reachable. The form shows the API error, but does not check the link before sending.
+- Search only by name and description — the API search does not look at the city or country fields. A venue whose name does not mention the place may not be found.
+- Category chips search by word — a chip searches for the word, for example "room". It can also find venues that only mention it, such as "bedroom" in the description.
+- Price does not change with guests — the API has one price per night for the whole venue, so the total depends on nights only.
+- Venue managers cannot book — a manager account only manages venues; to book, a separate customer account is needed.
 
 ## Future improvements
 
-[]
+### Customers
+
+- **Cancel or change a booking feature:** the API already supports `DELETE` and `PUT /holidaze/bookings/:id`, so customers could cancel a stay or change its dates and guests.
+- **Rate a venue after the stay:** let guests leave a rating and a short review after check-out. The API has no guest reviews (the venue rating is set by its owner), so this needs a backend of its own.
+- **Chat with the venue manager:** ask questions before booking. The Noroff API has no messages, so this also needs a backend of its own.
+
+### Venue managers
+
+- **Delete a venue with upcoming bookings:** block deleting while guests are staying, or let the guests know their booking was cancelled.
+- **Edit a venue with upcoming bookings:** warn the manager when a change affects existing bookings, for example lowering max guests below the number of guests already booked.
+
+### Search and browsing
+
+- **Search by city and country:** the API search only checks the name and description.
+- **Filters for amenities and price:** for example Wi-Fi, parking, or "up to $150 per night".
+- **Map on the venue page.**
+  
+### Profile
+
+- **Bio and banner:** the API supports them; now only the avatar can be changed.
+- **Check image links before saving:** show a preview and catch broken or private links for avatars and venue photos.
+
+### Code quality
+
+- **Automated tests:** Vitest for date and price helpers, and Playwright for the user stories, in addition to manual testing.
 
 ## License
 
