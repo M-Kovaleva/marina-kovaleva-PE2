@@ -7,10 +7,10 @@ Holidaze, an accommodation booking site. Guests browse venues. Customers book st
 
 - **Live site:** [marina-kovaleva-pe-2.vercel.app](https://marina-kovaleva-pe-2.vercel.app/)
 - **Repository:** [github.com/M-Kovaleva/marina-kovaleva-PE2](https://github.com/M-Kovaleva/marina-kovaleva-PE2)
-- **Figma Style Guide:** []
-- **Figma Prototype (desktop and mobile):** []
-- **Kanban board:** []
-- **Roadmap (Gantt chart):** []
+- **Figma Style Guide:** [figma.com/design/marina-kovaleva-PE2-style-guide](https://www.figma.com/design/YBOnk6HvQ8llQrXYZokQRV/marina-kovaleva-PE2?node-id=0-1&t=3b6X7YnnymEd4KbB-1)
+- **Figma Prototype (desktop and mobile):** [figma.com/design/marina-kovaleva-PE2-prototype](https://www.figma.com/design/YBOnk6HvQ8llQrXYZokQRV/marina-kovaleva-PE2?node-id=63-5344&t=3b6X7YnnymEd4KbB-1)
+- **Kanban board:** [github.com/users/M-Kovaleva/projects/marina-kovaleva-PE2-kanban](https://github.com/users/M-Kovaleva/projects/21/views/1)
+- **Roadmap (Gantt chart):** [github.com/users/M-Kovaleva/projects/marina-kovaleva-PE2-roadmap](https://github.com/users/M-Kovaleva/projects/21/views/4)
 
 ## About the project
 
