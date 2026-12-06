@@ -2,6 +2,7 @@
 
 Holidaze, an accommodation booking site. Guests browse venues. Customers book stays. venue managers list their venues and see who is coming.
 
+![Holidaze on desktop and mobile](public/App_screenshot.png)
 
 ## Links
 
